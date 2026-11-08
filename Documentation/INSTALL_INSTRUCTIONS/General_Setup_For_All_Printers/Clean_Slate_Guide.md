@@ -182,23 +182,55 @@ Repo link: https://github.com/Arksine/katapult
 cd ~ && git clone https://github.com/th33xitus/kiauh.git
 ```
 
-2. Run Kiauh with this command…
+Repo link: https://github.com/th33xitus/kiauh
+
+<br>
+
+### OPTION - To install Kalico INSTEAD of Klipper
+
+1. Change to the Kiauh directory...
+
+```
+cd ~/kiauh
+```
+
+2. Then create a backup of your original `kiauh.cfg` file
+
+```
+cp default.kiauh.cfg kiauh.cfg
+```
+
+3. Then edit the file....
+
+```
+nano kiauh.cfg
+```
+
+4. Change the Klipper URL to this...
+
+```
+https://github.com/KalicoCrew/kalico, main
+```
+
+5. Once you have made sure all is correct press `ctrl+X` then press `return` to save the file & exit.
+
+<br>
+
+### Now Run Kiauh
+
+1. Run Kiauh with this command...
 
 ```
 ./kiauh/kiauh.sh
 ```
 
-Repo link: https://github.com/th33xitus/kiauh
-
-<br>
-
-3. Main menu - Once at the Main menu choose...
+2. Main menu - Once at the Main menu choose...
 
 - Option 1. [Install]
 
 Complete one by one until all are installed
 
-- Option 1 [Klipper]
+- Option 1 [Klipper] - NOTE: If you edited the `kiauh.cfg` file as above it will install Kalico
 - Option 2 [Moonraker]
 - Option 3 [Mainsail] - set 1 instances & default port (80), Install recommended config .cfg file!
 - Option 7 [KlipperScreen]
@@ -206,14 +238,14 @@ Complete one by one until all are installed
 
 <br>
 
-4. Back to the Main menu
+3. Back to the Main menu
 
 - Option 4. - Extra Dependencies
 - Option 5. [Input Shaper] - Do you want to install the required packages? YES
 
 <br>
 
-5. Back to main menu again
+4. Back to main menu again
 
 - Option E. [Extensions]
 - Option 1. G-Code Shell Command
@@ -221,39 +253,11 @@ Complete one by one until all are installed
 
 <br>
 
-6. When finished exit Kiauh &...
+5. When finished exit Kiauh &...
 
 ```
 sudo reboot now
 ```
-
-<br>
-
-## :red_circle: STEP 5 - INSTALL EDDY NG - OPTIONAL!!
-
-If you want to use Eddy NG software heres how to install it. If not SKIP this section!
-
-<br>
-
-1. Clone the Eddy NG repo by using...
-
-```
-cd ~
-git clone https://github.com/vvuk/eddy-ng
-```
-
-2. Install the Eddy NG software into Klipper - This will make the Update Manager system read Klipper as "Dirty". This is normal & expected!
-```
-cd ~/eddy-ng
-./install.sh
-```
-
-Repo Link: https://github.com/vvuk/eddy-ng?tab=readme-ov-file
-
-<br>
-
->[!TIP]
->You will need to build & flash new MCU firmware once Eddy NG is installed! You can do this after you're finished here.
 
 <br>
 
