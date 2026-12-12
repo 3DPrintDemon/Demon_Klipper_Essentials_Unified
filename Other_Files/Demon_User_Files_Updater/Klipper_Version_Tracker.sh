@@ -8,7 +8,6 @@ U="$USER"
 HDIR="/home/$U"
 KLDIR="/home/$U/printer_data/logs/klippy.log"
 KLIP="klipper"
-LKVER="12"
 KVER="13"
 KNUM="623"
 
@@ -23,16 +22,12 @@ echo $var1
 trim_var0="${var0##*/}"
 trim_var00="${trim_var0%.*}"
 
-trim_var1="${var1#*.}"
-trim_var2="${trim_var1%.*}"
-
-trim_var3="${var1#*-}"
-trim_var4="${trim_var3%%-*}"
-
-
-# echo Source value only = $trim_var0
-# echo Source value only = $trim_var2
-# echo Source value only = $trim_var4
+# Accept release tags and git-describe versions in the Klipper v0.x series.
+version=$(printf '%s\n' "$var1" | sed -n \
+    "s/^Git version:[[:space:]]*'v0\.\([0-9][0-9]*\)\.\([0-9][0-9]*\)\(-\([0-9][0-9]*\)-g[0-9a-f][0-9a-f]*\)\{0,1\}\(-dirty\)\{0,1\}'[[:space:]]*$/\1 \2 \4/p")
+IFS=' ' read -r minor patch commits <<EOF
+$version
+EOF
 
 if [ "$trim_var0" = "$KLIP" ] || [ "$trim_var0" = "$KLIP.git" ]; then
     echo Firmware Type: "$trim_var0"
@@ -44,35 +39,22 @@ if [ "$trim_var0" = "$KLIP" ] || [ "$trim_var0" = "$KLIP.git" ]; then
     echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=is_klipper VALUE=True" >~/printer_data/comms/klippy.serial
     echo Requesting Klipper set variable is klipper to True  
 
-    if [ "$trim_var2" != "$KVER" ] && [ "$trim_var2" != "$LKVER" ] ; then
-        echo Non-standard versioning detected - Legacy Mode: ON
-        echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=legacy_klipper VALUE=True" >~/printer_data/comms/klippy.serial
-        echo Requesting Klipper set variable legacy Klipper to True
-        
+    # The newer probe API first appeared at v0.13.0-623.
+    if [ -z "$minor" ]; then
+        legacy=True
+    elif [ "$minor" -gt "$KVER" ] ||
+        { [ "$minor" -eq "$KVER" ] &&
+          { [ "$patch" -gt 0 ] || [ "${commits:-0}" -ge "$KNUM" ]; }; }; then
+        legacy=False
     else
-        if [ "$trim_var2" -eq "$KVER" ]; then
-        echo Klipper version: Current
-    
-            if [ "$trim_var4" -lt "$KNUM" ]; then
-                echo Legacy Mode: ON
-                echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=legacy_klipper VALUE=True" >~/printer_data/comms/klippy.serial
-                echo Requesting Klipper set variable legacy Klipper to True
-        
-            elif [ "$trim_var4" -eq "$KNUM" ] || [ "$trim_var4" -gt "$KNUM" ]; then
-               echo Legacy Mode: OFF
-               echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=legacy_klipper VALUE=False" >~/printer_data/comms/klippy.serial
-               echo Requesting Klipper set variable legacy Klipper to False
-            fi
-
-        elif [ "$trim_var2" -lt "$KVER" ]; then
-            echo Legacy version of Klipper detected!
-            echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=legacy_klipper VALUE=True" >~/printer_data/comms/klippy.serial
-            echo Requesting Klipper set variable legacy Klipper to True
-
-        else
-        echo Klipper version is higher - someone needs to update this script!
-        fi
+        legacy=True
     fi
+    if [ "$legacy" = False ]; then
+        echo Legacy Mode: OFF
+    else
+        echo Legacy Mode: ON
+    fi
+    echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=legacy_klipper VALUE=$legacy" >~/printer_data/comms/klippy.serial
 
 else
     echo Firmware type: "$trim_var0"
