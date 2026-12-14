@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# 3DPrintDemon Klipper Essentials Unified Klipper Version Tracker Script v1.0.4
+# 3DPrintDemon Klipper Essentials Unified Klipper Version Tracker Script v1.0.5
 # https://github.com/3DPrintDemon/Demon_Klipper_Essentials_Unified
 
 # Define
@@ -44,14 +44,14 @@ if [ "$trim_var0" = "$KLIP" ] || [ "$trim_var0" = "$KLIP.git" ]; then
     echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=is_klipper VALUE=True" >~/printer_data/comms/klippy.serial
     echo Requesting Klipper set variable is klipper to True  
 
-    if [ "$trim_var2" != "$KVER" ] && [ "$trim_var2" != "$LKVER" ] ; then
+    if [ "$trim_var2" lt "$KVER" ] && [ "$trim_var2" != "$LKVER" ] ; then
         echo Non-standard versioning detected - Legacy Mode: ON
         echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=legacy_klipper VALUE=True" >~/printer_data/comms/klippy.serial
         echo Requesting Klipper set variable legacy Klipper to True
         
     else
-        if [ "$trim_var2" -eq "$KVER" ]; then
-        echo Klipper version: Current
+        if [ "$trim_var2" -eq "$KVER" ] || [ "$trim_var2" -gt "$KVER" ]; then
+            echo Klipper version: Current
     
             if [ "$trim_var4" -lt "$KNUM" ]; then
                 echo Legacy Mode: ON
@@ -79,12 +79,3 @@ else
     echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=is_klipper VALUE=False" >~/printer_data/comms/klippy.serial
     echo Requesting Klipper set variable is klipper to False
 fi
-
-
-
-
-
-
-
-
-
