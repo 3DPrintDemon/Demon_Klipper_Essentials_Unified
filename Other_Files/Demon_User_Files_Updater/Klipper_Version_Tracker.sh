@@ -51,7 +51,7 @@ if [ "$trim_var0" = "$KLIP" ] || [ "$trim_var0" = "$KLIP.git" ]; then
         
     else
         if [ "$trim_var2" -eq "$KVER" ]; then
-            echo Klipper version: Current
+            echo Klipper version: non-current
     
             if [ "$trim_var4" -lt "$KNUM" ]; then
                 echo Legacy Mode: ON
@@ -65,6 +65,7 @@ if [ "$trim_var0" = "$KLIP" ] || [ "$trim_var0" = "$KLIP.git" ]; then
             fi
 
         elif [ "$trim_var2" -gt "$KVER" ]; then
+            echo Klipper version: Current
             echo Legacy Mode: OFF
             echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=legacy_klipper VALUE=False" >~/printer_data/comms/klippy.serial
             echo Requesting Klipper set variable legacy Klipper to False
