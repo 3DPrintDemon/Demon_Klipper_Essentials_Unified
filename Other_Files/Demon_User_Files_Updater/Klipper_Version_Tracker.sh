@@ -44,7 +44,7 @@ if [ "$trim_var0" = "$KLIP" ] || [ "$trim_var0" = "$KLIP.git" ]; then
     echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=is_klipper VALUE=True" >~/printer_data/comms/klippy.serial
     echo Requesting Klipper set variable is klipper to True  
 
-    if [ "$trim_var2" lt "$KVER" ] && [ "$trim_var2" != "$LKVER" ] ; then
+    if [ "$trim_var2" -lt "$KVER" ] && [ "$trim_var2" != "$LKVER" ] ; then
         echo Non-standard versioning detected - Legacy Mode: ON
         echo "SET_GCODE_VARIABLE MACRO=_CORE_VARS VARIABLE=legacy_klipper VALUE=True" >~/printer_data/comms/klippy.serial
         echo Requesting Klipper set variable legacy Klipper to True
